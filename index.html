@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nós Mulher – Saúde & Ciclo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose:    #c0436a;
+      --rose-lt: #f2d4de;
+      --blush:   #fdf0f4;
+      --deep:    #3a1a25;
+      --mid:     #7a3a50;
+      --gold:    #c9976a;
+      --white:   #ffffff;
+      --shadow:  0 4px 24px rgba(60,10,30,.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blush);
+      color: var(--deep);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3a1a25 0%, #7a1040 60%, #c0436a 100%);
+      color: white;
+      padding: 48px 24px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(255,255,255,.08), transparent 60%);
+      pointer-events: none;
+    }
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 300;
+      letter-spacing: .06em;
+      line-height: 1.1;
+    }
+    header h1 span { font-style: italic; color: #f7b8cc; }
+    header p {
+      margin-top: 8px;
+      font-size: .92rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .75;
+    }
+    .creator-tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 5px 16px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.7);
+    }
+
+    #greeting-banner {
+      display: none;
+      background: linear-gradient(90deg, var(--rose) 0%, var(--gold) 100%);
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      letter-spacing: .03em;
+    }
+
+    nav.tabs {
+      display: flex;
+      overflow-x: auto;
+      background: var(--white);
+      border-bottom: 2px solid var(--rose-lt);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs button {
+      flex: 1 0 auto;
+      border: none;
+      background: none;
+      padding: 14px 18px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--mid);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all .25s;
+      white-space: nowrap;
+    }
+    nav.tabs button.active {
+      color: var(--rose);
+      border-bottom-color: var(--rose);
+      background: var(--blush);
+    }
+    nav.tabs button:hover:not(.active) { background: #fce8f0; }
+
+    main { max-width: 680px; margin: 0 auto; padding: 28px 16px 60px; }
+
+    .tab-panel { display: none; animation: fadeUp .35s ease both; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(192,67,106,.07);
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--rose);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title .icon { font-size: 1.3rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; margin-bottom: 14px; }
+    .field label {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      border: 1.5px solid #e8c8d4;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      color: var(--deep);
+      background: #fff9fb;
+      transition: border .2s, box-shadow .2s;
+      outline: none;
+      width: 100%;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(192,67,106,.12);
+      background: var(--white);
+    }
+    .field textarea { resize: vertical; min-height: 90px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #c0436a, #a0284d);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .2s, opacity .2s;
+      box-shadow: 0 4px 14px rgba(192,67,106,.3);
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(192,67,106,.35); }
+    .btn:active { transform: scale(.97); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid var(--rose);
+      color: var(--rose);
+      box-shadow: none;
+    }
+    .btn-ghost:hover { background: var(--rose-lt); box-shadow: none; }
+
+    #profile-display {
+      display: none;
+      background: linear-gradient(135deg, #3a1a25, #7a1040);
+      color: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    #profile-display::after {
+      content: '♀';
+      position: absolute; right: 20px; top: 10px;
+      font-size: 5rem;
+      opacity: .08;
+      line-height: 1;
+    }
+    #profile-display .profile-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    #profile-display .profile-meta {
+      font-size: .85rem;
+      opacity: .75;
+      letter-spacing: .05em;
+    }
+    #profile-display .profile-tags {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+    }
+    #profile-display .tag {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: .78rem;
+      letter-spacing: .05em;
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, #fdf0f4, #fce8ef);
+      border: 1.5px solid var(--rose-lt);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      display: none;
+    }
+    .result-box .result-label {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    .result-box .result-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--rose);
+      font-weight: 600;
+    }
+    .result-box p { font-size: .9rem; color: var(--mid); margin-top: 6px; line-height: 1.55; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+    }
+    .safe    { background: #d4f5e2; color: #186535; }
+    .fertile { background: #fff3cd; color: #7d5a00; }
+    .period  { background: #fde8ee; color: #a02050; }
+    .ovul    { background: #e3e6ff; color: #2c38a0; }
+
+    #chat-box {
+      height: 320px;
+      overflow-y: auto;
+      border: 1.5px solid #e8c8d4;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff9fb;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: .9rem;
+      line-height: 1.55;
+      animation: fadeUp .2s ease both;
+    }
+    .msg.bot {
+      background: var(--rose-lt);
+      color: var(--deep);
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: linear-gradient(135deg, #c0436a, #a0284d);
+      color: white;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+    }
+    .msg.typing { opacity: .6; font-style: italic; }
+    .chat-input-row { display: flex; gap: 10px; }
+    .chat-input-row input { flex: 1; }
+
+    .tip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 420px) { .tip-grid { grid-template-columns: 1fr; } }
+    .tip {
+      background: var(--rose-lt);
+      border-radius: 12px;
+      padding: 16px;
+      border-left: 4px solid var(--rose);
+    }
+    .tip h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+    .tip p { font-size: .85rem; color: var(--mid); line-height: 1.5; }
+
+    .disclaimer {
+      font-size: .78rem;
+      color: #a06080;
+      border-top: 1px solid var(--rose-lt);
+      padding-top: 10px;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--deep);
+      color: rgba(255,255,255,.5);
+      font-size: .8rem;
+      letter-spacing: .07em;
+    }
+    footer strong { color: var(--gold); }
+
+    .cycle-visual { margin: 18px 0; position: relative; }
+    .cycle-bar {
+      height: 10px;
+      border-radius: 10px;
+      background: #f2d4de;
+      overflow: hidden;
+    }
+    .cycle-fill {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #c0436a, #e87fa8);
+      transition: width .6s ease;
+    }
+    .cycle-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      color: var(--mid);
+      margin-top: 6px;
+    }
+
+    #chat-box::-webkit-scrollbar { width: 5px; }
+    #chat-box::-webkit-scrollbar-track { background: #f2d4de; border-radius: 10px; }
+    #chat-box::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Nós <span>Mulher</span></h1>
+  <p>Saúde feminina · Ciclo menstrual · Bem-estar</p>
+  <div class="creator-tag">Criado por Afonso Adão Manuel</div>
+</header>
+
+<div id="greeting-banner"></div>
+
+<nav class="tabs">
+  <button class="active" onclick="showTab('perfil',this)">👤 Perfil</button>
+  <button onclick="showTab('ciclo',this)">📅 Ciclo</button>
+  <button onclick="showTab('bussola',this)">🌸 Bússola</button>
+  <button onclick="showTab('assistente',this)">🤖 Assistente</button>
+  <button onclick="showTab('info',this)">ℹ️ Saúde</button>
+</nav>
+
+<main>
+
+  <div class="tab-panel active" id="tab-perfil">
+    <div id="profile-display">
+      <div class="profile-name" id="pd-name"></div>
+      <div class="profile-meta" id="pd-meta"></div>
+      <div class="profile-tags" id="pd-tags"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="icon">👤</span> Seu Perfil Pessoal</div>
+      <div class="form-row">
+        <div class="field">
+          <label>Nome completo</label>
+          <input type="text" id="f-nome" placeholder="Ex: Maria Silva" />
+        </div>
+        <div class="field">
+          <label>Idade</label>
+          <input type="number" id="f-idade" placeholder="Ex: 25" min="10" max="65" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Peso (kg)</label>
+          <input type="number" id="f-peso" placeholder="Ex: 60" step="0.1" />
+        </div>
+        <div class="field">
+          <label>Altura (cm)</label>
+          <input type="number" id="f-altura" placeholder="Ex: 165" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Estado de saúde geral</label>
+          <select id="f-saude">
+            <option value="">Selecionar...</option>
+            <option>Saudável</option>
+            <option>Com alguma condição crónica</option>
+            <option>Em tratamento médico</option>
+            <option>Grávida</option>
+            <option>Pós-parto</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Método contraceptivo</label>
+          <select id="f-contra">
+            <option value="">Selecionar...</option>
+            <option>Nenhum</option>
+            <option>Pílula oral</option>
+            <option>DIU</option>
+            <option>Preservativo</option>
+            <option>Implante</option>
+            <option>Injetável</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Condições ou observações relevantes</label>
+        <textarea id="f-obs" placeholder="Ex: tenho SOP, enxaqueca menstrual, alergia a anticoncepcional..."></textarea>
+      </div>
+      <button class="btn" onclick="salvarPerfil()">✨ Salvar Perfil</button>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-ciclo">
+    <div class="card">
+      <div class="card-title"><span class="icon">📅</span> Registo do Ciclo</div>
+      <div class="form-row">
+        <div class="field">
+          <label>Última menstruação</label>
+          <input type="date" id="c-ultima" />
+        </div>
+        <div class="field">
+          <label>Duração do ciclo (dias)</label>
+          <input type="number" id="c-duracao" placeholder="Ex: 28" min="21" max="40" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Duração da menstruação (dias)</label>
+          <input type="number" id="c-mens" placeholder="Ex: 5" min="2" max="10" />
+        </div>
+        <div class="field">
+          <label>Regularidade do ciclo</label>
+          <select id="c-regular">
+            <option value="">Selecionar...</option>
+            <option>Regular</option>
+            <option>Levemente irregular</option>
+            <option>Muito irregular</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="calcularCiclo()">📊 Calcular Ciclo</button>
+      <div class="result-box" id="ciclo-result">
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px;" id="ciclo-cards"></div>
+        <div class="cycle-visual">
+          <div class="result-label">Progresso do Ciclo Atual</div>
+          <div class="cycle-bar"><div class="cycle-fill" id="cycle-fill" style="width:0%"></div></div>
+          <div class="cycle-labels"><span>Início</span><span id="cycle-mid"></span><span>Fim</span></div>
+        </div>
+        <p id="ciclo-desc" style="font-size:.88rem; color:var(--mid); margin-top:8px; line-height:1.6;"></p>
+        <div class="disclaimer">⚠️ Este cálculo é uma estimativa educativa. Consulte sempre um profissional de saúde.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-bussola">
+    <div class="card">
+      <div class="card-title"><span class="icon">🌸</span> Bússola Feminina</div>
+      <p style="font-size:.9rem; color:var(--mid); margin-bottom:18px; line-height:1.6;">
+        A sua bússola pessoal de fertilidade e ciclo. Preencha os dados do ciclo primeiro para resultados precisos.
+      </p>
+      <button class="btn" onclick="mostrarBussola()">🔍 Ver Meu Status Hoje</button>
+      <div class="result-box" id="bussola-result">
+        <div class="result-label">Status de Hoje</div>
+        <div class="result-value" id="b-status"></div>
+        <p id="b-desc"></p>
+        <div class="result-label" style="margin-top:14px;">Próximos eventos</div>
+        <div id="b-proximos" style="margin-top:8px; display:flex; flex-direction:column; gap:8px;"></div>
+        <div class="disclaimer">⚠️ Não usar como único método contraceptivo. Consulte um médico.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-assistente">
+    <div class="card">
+      <div class="card-title"><span class="icon">🤖</span> Assistente Virtual de Saúde</div>
+      <p style="font-size:.88rem; color:var(--mid); margin-bottom:14px;">Tire dúvidas sobre ciclo menstrual, saúde feminina e bem-estar com nossa IA especializada.</p>
+      <div id="chat-box">
+        <div class="msg bot">Olá! 🌸 Sou a sua assistente de saúde feminina. Posso ajudar com dúvidas sobre ciclo menstrual, sintomas, nutrição, bem-estar e muito mais. Como posso ajudar hoje?</div>
+      </div>
+      <div class="chat-input-row">
+        <div class="field" style="flex:1; margin:0;">
+          <input type="text" id="chat-input" placeholder="Escreva a sua dúvida..." onkeydown="if(event.key==='Enter')enviarChat()" />
+        </div>
+        <button class="btn" onclick="enviarChat()" id="chat-btn">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="tab-info">
+    <div class="card">
+      <div class="card-title"><span class="icon">ℹ️</span> Saúde & Bem-Estar</div>
+      <div class="tip-grid">
+        <div class="tip"><h4>🥗 Nutrição no Ciclo</h4><p>Na fase folicular prefira alimentos ricos em ferro e vitamina C. Na fase lútea, magnésio ajuda a reduzir cólicas.</p></div>
+        <div class="tip"><h4>🏃 Exercício & Ciclo</h4><p>Durante a menstruação, exercícios suaves como yoga e caminhada são ideais. Evite esforço intenso nos dias de maior fluxo.</p></div>
+        <div class="tip"><h4>😴 Sono Feminino</h4><p>A progesterona na fase lútea pode causar cansaço. Dormir 7–9 horas regula os hormônios e melhora o humor.</p></div>
+        <div class="tip"><h4>💧 Hidratação</h4><p>Beber 2L de água por dia reduz retenção de líquidos e alivia inchaço pré-menstrual. Chás de gengibre aliviam cólicas.</p></div>
+        <div class="tip"><h4>🧘 Saúde Mental</h4><p>A TPM afeta humor e energia. Técnicas de respiração, meditação e diário emocional ajudam a gerir o ciclo hormonal.</p></div>
+        <div class="tip"><h4>🩺 Consultas</h4><p>Exame ginecológico anual, Papanicolau e ultrassom pélvico são exames essenciais para monitorar a saúde feminina.</p></div>
+      </div>
+      <div class="disclaimer" style="margin-top:18px;">
+        ⚠️ O Nós Mulher é uma ferramenta de apoio educativo e <strong>não substitui</strong> consulta médica profissional.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Nós Mulher © 2026 &nbsp;·&nbsp; Desenvolvido por <strong>Afonso Adão Manuel</strong></p>
+  <p style="margin-top:6px; font-size:.72rem;">Aplicativo educativo de saúde feminina</p>
+</footer>
+
+<script>
+  const state = { perfil: {}, ciclo: {} };
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function salvarPerfil() {
+    const nome   = document.getElementById('f-nome').value.trim();
+    const idade  = document.getElementById('f-idade').value;
+    const peso   = document.getElementById('f-peso').value;
+    const altura = document.getElementById('f-altura').value;
+    const saude  = document.getElementById('f-saude').value;
+    const contra = document.getElementById('f-contra').value;
+    const obs    = document.getElementById('f-obs').value.trim();
+
+    if (!nome || !idade) { alert('Por favor, preencha pelo menos o nome e a idade.');
